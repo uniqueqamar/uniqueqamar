@@ -2,6 +2,15 @@
 
 This log records verified repository activity, distinguishes code changes from upstream acceptance, and avoids claiming unrun tests or unmeasured model improvements.
 
+## 2026-11-15 — Landsat inference output integrity guard
+
+- Opened [draft PR #10](https://github.com/uniqueqamar/landsat-cloud-reconstruction/pull/10) on branch `fix/validate-inference-output-20261115` (commits [965b0bf](https://github.com/uniqueqamar/landsat-cloud-reconstruction/commit/965b0bf8c52a17abddd2b9eb522ac8a0c52a6771), [fcf6103](https://github.com/uniqueqamar/landsat-cloud-reconstruction/commit/fcf610396adbce774b0b8a51efc5f9de85e03bcb), [9616f03](https://github.com/uniqueqamar/landsat-cloud-reconstruction/commit/9616f034c57a1b4e8b33524a25933d57f7ccfc63)).
+- Adds a fail-closed validation step before saving inference artifacts: four-band shape, finite reflectance, and exact preservation of measured clear pixels. This protects against malformed or corrupted checkpoint predictions without changing model weights or geographic splits.
+- **Verification:** four focused NumPy/pytest cases passed in an isolated local harness (0.05 s), covering valid output, NaN, changed clear pixel, and incorrect shape. The full repository suite and real-model inference were **not** run; the branch remains draft. The tests were also committed to the repository.
+- Existing [PR #9](https://github.com/uniqueqamar/landsat-cloud-reconstruction/pull/9) touches input validation in the same module; reconcile if merging both branches. The hosted browser demo was not changed or deployed.
+- External review: [hls4ml draft PR #1617](https://github.com/fastmachinelearning/hls4ml/pull/1617) still has no submitted reviews or inline review threads at the time of this check. No new external PR was opened today.
+- Learning: fail-closed inference, invariant checks on measured pixels, and regression tests for corrupted outputs. Next: run full Landsat test suite and real prepared-patch inference; keep PR #10 draft until verified.
+
 ## 2026-11-14 — hls4ml softmax fixture probability bug
 
 - External upstream [draft PR #1617](https://github.com/fastmachinelearning/hls4ml/pull/1617) from [fix/softmax-test-sampling-20261114](https://github.com/uniqueqamar/hls4ml/tree/fix/softmax-test-sampling-20261114).
