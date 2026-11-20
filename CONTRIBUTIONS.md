@@ -2,6 +2,16 @@
 
 This log records verified repository activity, distinguishes code changes from upstream acceptance, and avoids claiming unrun tests or unmeasured model improvements.
 
+## 2026-11-20 — Catapult recurrent output-loop bounds (fork branch; upstream PR blocked)
+
+- Upstream issue: [hls4ml #1621](https://github.com/fastmachinelearning/hls4ml/issues/1621). Compared with [PR #1610](https://github.com/fastmachinelearning/hls4ml/pull/1610), which explicitly excludes Catapult; no separate Catapult PR found in the targeted search.
+- Fork commit: [b11f2aa](https://github.com/uniqueqamar/hls4ml/commit/b11f2aa7a448d99d8c0c940be4645208c7032520), branch [fix/catapult-recurrent-constant-loop-20261120](https://github.com/uniqueqamar/hls4ml/tree/fix/catapult-recurrent-constant-loop-20261120).
+- In Catapult `lstm_stack` and `gru_stack`, replaced timestep-dependent loop bounds with constant `CONFIG_T::n_state` bounds and moved the timestep offset into the destination index. Enabled the pre-existing commented unroll pragma.
+- **Verification:** a standalone C++11 equivalence harness compiled with `g++ -std=c++11 -Wall -Wextra -Werror -O2`; all 5 combinations of state size and sequence length passed. A separate 15-case Python index-equivalence check also passed. These establish index/data equivalence, **not Catapult synthesis, timing, or functional integration**.
+- **Upstream draft PR creation failed (HTTP 403, GitHub integration permission).** No upstream PR exists for this branch; do not imply submission. No review requested. [Manual draft PR comparison](https://github.com/fastmachinelearning/hls4ml/compare/main...uniqueqamar:hls4ml:fix/catapult-recurrent-constant-loop-20261120?expand=1).
+- Next: run Catapult HLS compilation/synthesis with a licensed toolchain, confirm directive support, and publish a draft PR with explicitly limited verification when authorized. No changes to Landsat weights, dataset splits, or browser demo in this run.
+- Learning: HLS unrolling requires compile-time loop bounds; replacing variable bounds with constant bounds preserves indexed copies but changes synthesis opportunities. Exercises: prove the mapping `i=n*t+j`; compare variable versus constant-bound loops in HLS; explain why a host C++ equivalence test cannot prove synthesis timing.
+
 ## 2026-11-15 — Landsat inference output integrity guard
 
 - Opened [draft PR #10](https://github.com/uniqueqamar/landsat-cloud-reconstruction/pull/10) on branch `fix/validate-inference-output-20261115` (commits [965b0bf](https://github.com/uniqueqamar/landsat-cloud-reconstruction/commit/965b0bf8c52a17abddd2b9eb522ac8a0c52a6771), [fcf6103](https://github.com/uniqueqamar/landsat-cloud-reconstruction/commit/fcf610396adbce774b0b8a51efc5f9de85e03bcb), [9616f03](https://github.com/uniqueqamar/landsat-cloud-reconstruction/commit/9616f034c57a1b4e8b33524a25933d57f7ccfc63)).
