@@ -2,6 +2,13 @@
 
 This log records verified repository activity, distinguishes code changes from upstream acceptance, and avoids claiming unrun tests or unmeasured model improvements.
 
+## 2026-12-05 — Smaller Landsat inference download
+
+- Opened [draft PR #14](https://github.com/uniqueqamar/landsat-cloud-reconstruction/pull/14) in the Landsat project to download only the four held-out GeoTIFFs for checkpoint inference. The full training workflow still requests 16 files.
+- Verified both download modes, ran all five tests, and ran the included checkpoint on Linux CPU with the downloaded data. The resulting pixel-source GeoTIFF matched the committed map byte for byte.
+- Learning: training inputs fit model weights, while held-out inputs measure behavior on unseen data. A saved checkpoint lets inference run independently of the training inputs.
+- Exercises: trace why the inference mode needs the third optical date for scoring, and explain what an identical pixel-source map verifies separately from reflectance agreement.
+
 ## 2026-11-20 — Catapult recurrent output-loop bounds (fork branch; upstream PR blocked)
 
 - Upstream issue: [hls4ml #1621](https://github.com/fastmachinelearning/hls4ml/issues/1621). Compared with [PR #1610](https://github.com/fastmachinelearning/hls4ml/pull/1610), which explicitly excludes Catapult; no separate Catapult PR found in the targeted search.
